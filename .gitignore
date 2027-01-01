@@ -5,4 +5,5 @@ venv/
 .pytest_cache/
 # downloaded at each run, belongs to China CDC and must never be committed
 data/
+data-dengue/
 practice/

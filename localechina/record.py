@@ -28,7 +28,7 @@ def fingerprint(*files: Path) -> str:
     total = hashlib.sha256()
     for f in files:
         raw = f.read_bytes()
-        total.update(raw if f.suffix in (".parquet", ".xlsx") else raw.replace(b"\r\n", b"\n"))
+        total.update(raw if f.suffix in (".parquet", ".xlsx", ".zip") else raw.replace(b"\r\n", b"\n"))
     return total.hexdigest()
 
 
@@ -60,7 +60,7 @@ def software() -> dict:
 
 def inputs(folder: Path) -> dict:
     """Fingerprints of the downloaded files. Those kept in the repo belong to the commit."""
-    files = sorted(f for f in folder.rglob("*") if f.is_file() and f.suffix in (".csv", ".parquet", ".xlsx"))
+    files = sorted(f for f in folder.rglob("*") if f.is_file() and f.suffix in (".csv", ".parquet", ".xlsx", ".json", ".zip"))
     out = {}
     for place in sorted({f.parent for f in files}):
         here, name = [f for f in files if f.parent == place], place.relative_to(folder).as_posix()

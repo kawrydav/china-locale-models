@@ -3,7 +3,11 @@ team = "kawrydav"          # the names used in the hub: model-output/kawrydav-bl
 model = "blend"
 fork = "kawrydav/China-Infectious-Disease-Forecast-Hub"   # pull requests to the hub come from this fork; hub/<team>-<model>.yaml is the metadata
 
-# --- Neural networks (learner.py), half of each learned forecast ---
+# --- Dengue, a model of its own with monthly rounds (dengue.py) ---
+[dengue]
+model = "dengue"           # model-output/kawrydav-dengue
+
+# --- Neural networks (learner.py and dengue.py) ---
 [network]
 starts = 8                 # random starts that are averaged
 

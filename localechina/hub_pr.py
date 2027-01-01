@@ -1,6 +1,7 @@
-"""Send this week's forecast to the China Infectious Disease Forecast Hub as a pull request, from our fork of the hub.
+"""Send a saved forecast to the China Infectious Disease Forecast Hub as a pull request, from our fork of the hub.
 
-A person at the hub accepts it, and must do so before the round closes on Wednesday at 23:59 in Beijing.
+A person at the hub accepts it, and must do so before the round closes: for flu and COVID-19 on Wednesday at 23:59 in Beijing, for dengue on the 4th
+(or the 3rd) of the month.
 
 Safe to run many times: it changes nothing when the pull request already holds the same files.
 Needs a GitHub token (classic, `public_repo`) in the CHINA_PR_TOKEN environment variable.
@@ -15,8 +16,8 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+from . import dengue_job, submission
 from .data import ROOT
-from .submission import current_round, file_name, model_id, opens
 
 UPSTREAM = "dailypartita/China-Infectious-Disease-Forecast-Hub"
 API = "https://api.github.com"
@@ -93,15 +94,15 @@ def send(gh: GitHub, fork: str, branch: str, files: dict[str, bytes], title: str
     return f"opened: {pr['html_url']}"
 
 
-def metadata(config: dict) -> tuple[str, bytes]:
-    mid = model_id(config)
+def metadata(mid: str) -> tuple[str, bytes]:
     return f"model-metadata/{mid}.yaml", (ROOT / "hub" / f"{mid}.yaml").read_bytes()
 
 
-def submit(config: dict, gh: GitHub, now: datetime, folder: Path = ROOT / "forecasts") -> int:
-    fork, mid, origin = config["submission"]["fork"], model_id(config), current_round(now)
-    path = folder / file_name(config, origin)
-    if now < opens(origin):
+def submit(config: dict, gh: GitHub, now: datetime, folder: Path = ROOT / "forecasts", rounds=submission) -> int:
+    """rounds: the module that knows the dates and names, `submission` for flu and COVID-19 or `dengue_job`."""
+    fork, mid, origin = config["submission"]["fork"], rounds.model_id(config), rounds.current_round(now)
+    path = folder / rounds.file_name(config, origin)
+    if now < rounds.opens(origin):
         print(f"The round of {origin} is not open yet")
         return 0
     if not path.exists():
@@ -111,7 +112,7 @@ def submit(config: dict, gh: GitHub, now: datetime, folder: Path = ROOT / "forec
     if file_on(gh, UPSTREAM, name, "main")[0] == path.read_bytes():
         print(f"{path.name} is already in the hub")
         return 0
-    files, (meta_path, meta) = {name: path.read_bytes()}, metadata(config)
+    files, (meta_path, meta) = {name: path.read_bytes()}, metadata(mid)
     if file_on(gh, UPSTREAM, meta_path, "main")[0] != meta:   # new or changed: send it along
         files[meta_path] = meta
     print("Forecast", send(gh, fork, f"{mid}-{origin}", files, f"{mid} {origin}", f"Forecast from {mid} for the round of {origin}."))

@@ -1,13 +1,13 @@
-# Flu and COVID-19 forecasts for China
+# Flu, COVID-19 and dengue forecasts for China
 
 Weekly forecasts of the share of flu-like patients in China who test positive for flu and for COVID-19, for the
 [China Infectious Disease Forecast Hub](https://github.com/dailypartita/China-Infectious-Disease-Forecast-Hub): the whole country, eight weeks, as
-23 quantiles. Model name: `kawrydav-blend`. It is a sister of [flusight-locale-models](https://github.com/kawrydav/flusight-locale-models),
+23 quantiles. Model name: `kawrydav-blend`. And monthly forecasts of [dengue cases](#dengue), model name `kawrydav-dengue`. The repo is a sister of [flusight-locale-models](https://github.com/kawrydav/flusight-locale-models),
 [covid-locale-models](https://github.com/kawrydav/covid-locale-models), [rsv-locale-models](https://github.com/kawrydav/rsv-locale-models),
 [canada-locale-models](https://github.com/kawrydav/canada-locale-models), [respicast-locale-models](https://github.com/kawrydav/respicast-locale-models)
 and [ebola-locale-models](https://github.com/kawrydav/ebola-locale-models).
 
-**Status:** live. The first forecast was sent to the hub for the round of January 4, 2027.
+**Status:** flu and COVID-19 are live, the first forecast was sent to the hub for the round of January 4, 2027. Dengue is new.
 
 ## How the forecast works
 
@@ -45,6 +45,34 @@ September 2026. For flu, the past year also decided that the virus types are use
 when there were few numbers on them to learn from. Known weak spot: from January to April 2026 the COVID-19 error was almost twice that of "same as
 now", because the model expected a spring wave that did not come.
 
+## Dengue
+
+Dengue is forecast by month: the number of reported cases in all of China for the month before the round, the month itself and the next three. The forecast
+(`dengue.py`) is the average of five simple models that all work on the logarithm of the cases:
+
+1. **A ridge regression** on all clues: the recent cases, the season, the same month one year earlier, Guangdong's share, temperature and rain in Guangzhou,
+   Jinghong and Ruili, how unusual dengue is in Myanmar, Cambodia, Laos, Vietnam and Thailand, visitors from South and Southeast Asia in Hong Kong, and visitors
+   from China in Cambodia.
+2. **A small neural network** on the same clues.
+3. **The usual change for the season**, from the last 10 years.
+4. **A neural network that also learns from other places:** half of its lessons come from Taiwan and the provinces of Thailand and Vietnam.
+5. **The usual level of each month** in the last 5 years with open borders. In winter most cases are probably travelers, whatever the last autumn was like.
+
+Backtest, forecasts 2 to 5 months ahead (weighted interval score on the logarithm of the cases), compared with the usual change for the season:
+
+| | Error | Its 80% range held |
+|---|---|---|
+| 10 years used to choose the models (2013 to 2019, 2023 to November 2025) | 18% lower | 79% of the time |
+| Past year, December 2025 to November 2026 | 24% lower | 77% of the time |
+
+The past year was looked at several times along the way, so it is not a clean test. Known weak spot: very large waves. With the numbers known in August 2014, no
+version expected the record wave of that autumn. Tried, but not used: support vector regression, a model of mosquitoes and people infecting each other, and
+more weight on recent years.
+
+`python -m localechina dengue` makes the forecast from three days before the 1st of the month on, when the numbers of two months before are out
+(`dengue_job.py`, `.github/workflows/dengue.yml`). Rounds close on the 4th at 23:59 in Beijing, or on the 3rd if the 1st is a Monday. Reading Cambodia's
+reports needs the program `pdftotext`; any missing input except China's own numbers is left out, and the job reports it.
+
 ## Use
 
 Needs Python 3.11 or newer.
@@ -66,9 +94,13 @@ versions, fingerprints (SHA-256) of the forecast and of the downloaded inputs, a
 
 ## Data and license
 
-- **Data:** the numbers belong to China CDC and may be used for non-commercial research. They are only downloaded at each run and **never stored here**. Sources:
+- **Flu and COVID-19:** the numbers belong to China CDC and may be used for non-commercial research. They are only downloaded at each run and **never stored here**. Sources:
   the China National Influenza Center's [weekly reports](https://ivdc.chinacdc.cn/cnic/zyzx/lgzb/) and China CDC's sentinel surveillance of acute respiratory infections,
   both as collected in [cn_cdc_dashboard](https://github.com/dailypartita/cn_cdc_dashboard); flu in the south and the north from 2022 to 2026 from
   [china-flu-watch](https://github.com/Kiwi-Orange/china-flu-watch), which reads the same weekly reports.
+- **Dengue:** cases in China from the hub's target data and in Guangdong from [cn_cdc_dashboard](https://github.com/dailypartita/cn_cdc_dashboard) (never stored here);
+  other countries from [OpenDengue](https://opendengue.org/) (CC BY 4.0); weather from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), monthly values until
+  November 2026 are in `localechina/weather.csv`; visitors in Hong Kong from its [Census and Statistics Department](https://www.censtatd.gov.hk/en/web_table.html?id=650-80001);
+  visitors in Cambodia from the monthly reports of its Ministry of Tourism, as published by [NagaCorp](https://www.nagacorp.com/) (never stored here).
 - **Forecasts** in `forecasts/` and those sent to the hub are released under CC-BY-4.0.
 - **Code:** Copyright (c) 2026 kawrydav, released under the [MIT License](LICENSE).

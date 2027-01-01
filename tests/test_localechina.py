@@ -215,4 +215,4 @@ def test_no_numbers_from_china_cdc_are_stored_here():
     listed = git("ls-files")
     if not listed:
         pytest.skip("not a git repository")
-    assert [f for f in listed.splitlines() if Path(f).suffix in (".csv", ".xlsx", ".pkl", ".parquet") and not f.startswith("forecasts/")] == []
+    assert [f for f in listed.splitlines() if Path(f).suffix in (".csv", ".xlsx", ".pkl", ".parquet") and not f.startswith("forecasts/")] == ["localechina/weather.csv"]   # Open-Meteo, CC BY 4.0

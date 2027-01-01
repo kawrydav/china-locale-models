@@ -1,0 +1,67 @@
+name: Monthly dengue forecast
+
+on:
+  schedule:   # UTC; Beijing is 8 hours ahead. The forecast is made from three days before the 1st on, so that a person at the hub has time to accept it
+              # before the round closes on the 4th (the 3rd if the 1st is a Monday) at 23:59 in Beijing. Once it is saved, later tries only make sure it was sent.
+    - cron: "41 1,7,13,19 26-31 * *"
+    - cron: "41 1,4,7,10,13 1-4 * *"
+  workflow_dispatch:   # the "Run workflow" button
+  push:                # a change to the dengue code: a practice run, nothing is saved
+    branches: [main]
+    paths: ["localechina/dengue*.py", "localechina/weather.csv", ".github/workflows/dengue.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dengue-${{ github.event_name == 'push' }}
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - name: Install PyTorch (small version without graphics card support)
+        continue-on-error: true   # without it, the forecast is made without the neural networks
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Install the tool that reads Cambodia's PDF reports
+        continue-on-error: true   # without it, the forecast is made without the visitors in Cambodia
+        run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
+      - run: pytest -q
+
+      - name: Practice run
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          python -m localechina dengue --practice practice | tee printed.txt
+          grep -E "newest month|average of|later than usual|CHECK" printed.txt | sed 's/^/::notice::/' || true
+
+      - name: Make the forecast
+        if: github.event_name != 'push'
+        shell: bash
+        run: |
+          python -m localechina dengue | tee printed.txt
+          grep -E "newest month|average of|later than usual|CHECK|Waiting|MISSED" printed.txt | sed 's/^/::notice::/' || true
+
+      - name: Save it
+        if: always() && github.event_name != 'push'
+        run: |
+          mkdir -p forecasts
+          git add forecasts
+          if git diff --cached --quiet; then echo "Nothing new to save"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Dengue forecast made $(date -u '+%Y-%m-%d %H:%M UTC')"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Send it to the hub
+        if: always() && github.event_name != 'push'
+        env:
+          CHINA_PR_TOKEN: ${{ secrets.CHINA_PR_TOKEN }}
+        run: python -m localechina submit --dengue

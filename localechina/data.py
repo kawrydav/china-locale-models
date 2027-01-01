@@ -22,7 +22,7 @@ REGIONS = ("south", "north")
 TYPES = {"h1": "h1n1pdm09", "h3": "h3n2", "b": "b"}
 
 
-def download(url: str, tries: int = 3) -> bytes:
+def download(url: str | urllib.request.Request, tries: int = 3) -> bytes:
     for i in range(tries):
         try:
             with urllib.request.urlopen(url, timeout=60) as r:

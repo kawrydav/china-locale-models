@@ -1,0 +1,17 @@
+team_name: "David Kawrykow"
+team_abbr: "kawrydav"
+model_name: "Dengue blend"
+model_abbr: "dengue"
+model_contributors:
+  - name: "David Kawrykow"
+    affiliation: "Independent"
+    email: "kawrydav@gmail.com"
+repo_url: "https://github.com/kawrydav/china-locale-models"
+license: "CC-BY-4.0"
+designated_model: true
+data_inputs: "Monthly dengue cases in China (this hub's target data) and in Guangdong (cn_cdc_dashboard); temperature and rain in Guangzhou, Jinghong and Ruili (Open-Meteo); dengue in Myanmar, Cambodia, Laos, Vietnam, Thailand and Taiwan (OpenDengue); visitors from South and Southeast Asia in Hong Kong (Census and Statistics Department); visitors from China in Cambodia (Ministry of Tourism)."
+methods: "Average of five models: ridge regression, two small neural networks (one also learns from Taiwan, Thailand and Vietnam), the usual change for the season and the usual level of each month."
+methods_long: "All models work on log(cases + 1), directly for each of the next 5 months and as 23 quantiles, and are trained from scratch every month; no pretrained models are used. The quantiles of five models are averaged with equal weights. (1) A ridge regression on the recent level and changes, the season, the same month one year earlier, temperature and rain against the usual for the month, the share of Guangdong, how unusual dengue is in the neighboring countries, and travel; its range comes from predicting each year without having seen it. (2) A small neural network (two hidden layers of 32, pinball loss, 8 random starts) on the same inputs. (3) The change that is usual for the time of year, from the last 10 years. (4) A neural network trained half on China and half on monthly cases in places in Taiwan, Thailand and Vietnam. (5) The usual number of cases in each month of the last 5 years with open borders (February 2020 to December 2022 left out)."
+ensemble_of_models: true
+ensemble_of_hub_models: false
+designated_github_users: ["kawrydav"]
