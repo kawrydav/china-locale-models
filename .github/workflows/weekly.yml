@@ -46,7 +46,8 @@ jobs:
         if: github.event_name == 'push'
         env:
           CHINA_PR_TOKEN: ${{ secrets.CHINA_PR_TOKEN }}
-        run: python -m localechina submit --check
+        shell: bash
+        run: python -m localechina submit --check | sed 's/^/::notice::/'   # also shown on the run's page; the token itself is never printed
 
       - name: Make the forecast
         if: github.event_name != 'push'
