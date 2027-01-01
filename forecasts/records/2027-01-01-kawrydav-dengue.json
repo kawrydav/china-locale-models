@@ -1,0 +1,49 @@
+{
+ "forecast": "2027-01-01-kawrydav-dengue.csv",
+ "forecast_fingerprint": "af9e275df9247d45516817bf7ec8a37abcd47f3ad3b7483e3469597043b6f378",
+ "made": "2027-01-01 11:33 UTC",
+ "made_on": "https://github.com/kawrydav/china-locale-models/actions/runs/53132241916",
+ "code": {
+  "commit": "399065f1d9fa7368f75ae206a8537529aaaa7fc2",
+  "changed_since_commit": [],
+  "fingerprint": "29e9a0a6b196ef913ce053c1b65b7083e1016f9cd13c0bdba0ac10a4325f548d"
+ },
+ "software": {
+  "python": "3.12.16",
+  "system": "Linux x86_64",
+  "numpy": "2.6.0",
+  "pandas": "3.1.2",
+  "scipy": "1.18.1",
+  "lightgbm": "4.7.0",
+  "torch": "2.16.0+cpu"
+ },
+ "inputs": {
+  "cambodia.csv": "abc211c3c0870e3f1b267287d5ff90a0fd9318696d9ec3ca992dcac31bd54fb5",
+  "guangdong.csv": "6e7ba55f3aef726846e4aafeae34c08cc25a65b50e640377c7d3e4c87f8878c2",
+  "hongkong.json": "fe1371fd98eb33f85e75cab94c102d187e256ef00cf11eaea6037231d0995e5b",
+  "hub.csv": "baf5a9b3b3afc68f51710905321bb5f26fde2de0df2f1d47697d6ed5b2e81a70",
+  "opendengue.zip": "6fb180795e82c469d320eb9a165403e61383bbe0954c720cf5a6ef509d3dc221",
+  "weather_new.csv": "66ded5c81a184898776b44a9c9bc16ea8b68fce98d2a6c4b787b69cf45944068"
+ },
+ "settings": {
+  "submission": {
+   "team": "kawrydav",
+   "model": "blend",
+   "fork": "kawrydav/China-Infectious-Disease-Forecast-Hub"
+  },
+  "dengue": {
+   "model": "dengue"
+  },
+  "network": {
+   "starts": 8
+  },
+  "flu": {
+   "together": 0.5
+  }
+ },
+ "printed": [
+  "dengue: the average of ridge, season, level, network, pooled",
+  "dengue: newest month 2026-11",
+  "Saved 2027-01-01-kawrydav-dengue.csv: 115 rows"
+ ]
+}
