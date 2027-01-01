@@ -1,0 +1,8 @@
+__pycache__/
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+# downloaded at each run, belongs to China CDC and must never be committed
+data/
+practice/

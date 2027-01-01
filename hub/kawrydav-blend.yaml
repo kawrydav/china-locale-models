@@ -1,0 +1,17 @@
+team_name: "David Kawrykow"
+team_abbr: "kawrydav"
+model_name: "Blend"
+model_abbr: "blend"
+model_contributors:
+  - name: "David Kawrykow"
+    affiliation: "Independent"
+    email: "kawrydav@gmail.com"
+repo_url: "https://github.com/kawrydav/china-locale-models"
+license: "CC-BY-4.0"
+designated_model: true
+data_inputs: "Flu: weekly percent of positive tests and virus types (H1N1, H3N2, B) for southern China, northern China and the whole country, and the number of tests, from the China National Influenza Center's weekly reports, read from cn_cdc_dashboard and, for south and north from 2022 to 2026, from china-flu-watch. COVID-19: weekly percent of ILI patients testing positive from China CDC's sentinel surveillance, read from cn_cdc_dashboard; the COVID-19 model also learns from the flu series. No data from outside China."
+methods: "Half quantile gradient boosting, half small neural networks. Flu: south and north are forecast separately, then combined. COVID-19: averaged with a seasonal ridge regression."
+methods_long: "All models predict the change of the logit of positivity from the newest published week, directly for each of the next 8 weeks and as 23 quantiles. They are trained from scratch every week; no pretrained models are used. The learned part is the average of LightGBM quantile trees and of 8 small neural networks (two hidden layers of 48, pinball loss) that differ in their random start. Inputs are the newest week, the six weeks before it and the distance from the highest of the last 20 weeks. Flu: one model is trained on the south, the north and the whole country together, with the season and the shares and growth of H1N1, H3N2 and B as further inputs. The forecast for China combines the south's and the north's distributions, weighted by their share of tests in the last four weeks, with correlated errors (0.5, measured on past rounds). February 2020 to September 2022 is left out. COVID-19: the learned part is trained on the national COVID-19 series since December 2022 and, with half the weight, on the flu series, so that it sees more waves; it is averaged with a ridge regression on the recent level, recent changes, distance from the peak and season, whose range comes from its errors on quarters left out of training."
+ensemble_of_models: true
+ensemble_of_hub_models: false
+designated_github_users: ["kawrydav"]

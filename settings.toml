@@ -1,0 +1,12 @@
+[submission]
+team = "kawrydav"          # the names used in the hub: model-output/kawrydav-blend
+model = "blend"
+fork = "kawrydav/China-Infectious-Disease-Forecast-Hub"   # pull requests to the hub come from this fork; hub/<team>-<model>.yaml is the metadata
+
+# --- Neural networks (learner.py), half of each learned forecast ---
+[network]
+starts = 8                 # random starts that are averaged
+
+# --- Flu: how south and north are put together (flu.py) ---
+[flu]
+together = 0.5             # correlation of the errors in the south and in the north, measured on past rounds
