@@ -1,0 +1,43 @@
+{
+ "forecast": "2027-01-04-kawrydav-blend.csv",
+ "forecast_fingerprint": "55ac2e8371f72294c12dc2e4911fdab1cf43ee1aa789c5b674cd81d5a0b37009",
+ "made": "2027-01-01 08:07 UTC",
+ "made_on": "https://github.com/kawrydav/china-locale-models/actions/runs/53110803796",
+ "code": {
+  "commit": "00e636d56a818389c5457175e32637ba4564428c",
+  "changed_since_commit": [],
+  "fingerprint": "8cb49b315746cc5baf30014c03451e1b70b534d48120eeb65673d1b50f0b41db"
+ },
+ "software": {
+  "python": "3.12.16",
+  "system": "Linux x86_64",
+  "numpy": "2.6.0",
+  "pandas": "3.1.2",
+  "scipy": "1.18.1",
+  "lightgbm": "4.7.0",
+  "torch": "2.16.0+cpu"
+ },
+ "inputs": {
+  "covid.csv": "1ce71cf4f04e72d1d37b8f04ef63756bcedc85a4ac7a3161b7dc3d3e35d87c6c",
+  "flu.csv": "c00280823810ed68db2dae28fcf658e80b88a4da72e828acdc9140f3d163405a",
+  "regions.csv": "4553e718027f55fb8f271c629d5ca294a5a8b443f05437c2c53de641b6beb115"
+ },
+ "settings": {
+  "submission": {
+   "team": "kawrydav",
+   "model": "blend",
+   "fork": "kawrydav/China-Infectious-Disease-Forecast-Hub"
+  },
+  "network": {
+   "starts": 8
+  },
+  "flu": {
+   "together": 0.5
+  }
+ },
+ "printed": [
+  "flu: newest week starts 2026-12-21, trees and neural network used",
+  "covid: newest week starts 2026-12-21, trees and neural network used",
+  "Saved 2027-01-04-kawrydav-blend.csv: 368 rows"
+ ]
+}
