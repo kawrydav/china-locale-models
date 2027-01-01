@@ -7,7 +7,7 @@ Weekly forecasts of the share of flu-like patients in China who test positive fo
 [canada-locale-models](https://github.com/kawrydav/canada-locale-models), [respicast-locale-models](https://github.com/kawrydav/respicast-locale-models)
 and [ebola-locale-models](https://github.com/kawrydav/ebola-locale-models).
 
-**Status:** new. No forecast has been sent to the hub yet.
+**Status:** live. The first forecast was sent to the hub for the round of January 4, 2027.
 
 ## How the forecast works
 
